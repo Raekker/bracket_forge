@@ -85,7 +85,7 @@ defmodule BracketForgeWeb do
       # HTML escaping functionality
       import Phoenix.HTML
       # Core UI components
-      import BracketForgeWeb.CoreComponents
+      use BracketForgeWeb.Components.MishkaComponents
 
       # Common modules used in templates
       alias Phoenix.LiveView.JS
