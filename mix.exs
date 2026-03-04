@@ -40,6 +40,7 @@ defmodule BracketForge.MixProject do
   # Type `mix help deps` for examples and options.
   defp deps do
     [
+      {:tidewave, "~> 0.5", only: [:dev]},
       {:bcrypt_elixir, "~> 3.0"},
       {:mishka_chelekom, "~> 0.0.8", only: [:dev]},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
