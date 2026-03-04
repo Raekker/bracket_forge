@@ -9,11 +9,21 @@ defmodule BracketForgeWeb.TournamentLive.Form do
     ~H"""
     <Layouts.app flash={@flash} current_scope={@current_scope}>
       <.header>
-        {@page_title}
-        <:subtitle>Use this form to manage tournament records in your database.</:subtitle>
+        <span class="text-zinc-800 dark:text-zinc-200">{@page_title}</span>
+        <:subtitle>
+          <span class="text-zinc-800 dark:text-zinc-300">
+            Use this form to manage tournament records in your database.
+          </span>
+        </:subtitle>
       </.header>
 
-      <.form for={@form} id="tournament-form" phx-change="validate" phx-submit="save">
+      <.form
+        for={@form}
+        id="tournament-form"
+        phx-change="validate"
+        phx-submit="save"
+        class="space-y-2"
+      >
         <.input field={@form[:name]} type="text" label="Name" />
         <.input field={@form[:description]} type="textarea" label="Description" />
         <.input field={@form[:planned_start]} type="datetime-local" label="Planned start" />
@@ -24,7 +34,7 @@ defmodule BracketForgeWeb.TournamentLive.Form do
           prompt="Choose a value"
           options={Ecto.Enum.values(BracketForge.Tournaments.Tournament, :status)}
         />
-        <footer>
+        <footer class="mt-2">
           <.button phx-disable-with="Saving..." variant="primary">Save Tournament</.button>
           <.button_link navigate={return_path(@current_scope, @return_to, @tournament)}>
             Cancel

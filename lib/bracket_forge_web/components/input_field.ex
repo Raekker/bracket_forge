@@ -125,7 +125,14 @@ defmodule BracketForgeWeb.Components.InputField do
       <select
         id={@id}
         name={@name}
-        class="mt-2 block w-full rounded-md h-8 p-1 border border-zinc-300 bg-white shadow-sm focus:border-zinc-400 focus:ring-0 sm:text-sm"
+        class={
+          [
+            "mt-2 block w-full rounded-md h-8 p-1 border rounded-lg text-base-text-light dark:text-base-text-dark focus:ring-0 sm:text-sm",
+            # "bg-white dark:bg-base-bg-dark border-zinc-300 dark:border-zinc-700 focus:border-zinc-400 dark:focus:border-zinc-500",
+            @errors != [] &&
+              "border-rose-400 dark:border-rose-500 focus:border-rose-400 dark:focus:border-rose-500"
+          ]
+        }
         multiple={@multiple}
         {@rest}
       >

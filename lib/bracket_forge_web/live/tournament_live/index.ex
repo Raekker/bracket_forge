@@ -8,7 +8,7 @@ defmodule BracketForgeWeb.TournamentLive.Index do
     ~H"""
     <Layouts.app flash={@flash} current_scope={@current_scope}>
       <.header>
-        Listing Tournaments
+        <span class="text-zinc-800 dark:text-zinc-200">Listing Tournaments</span>
         <:actions>
           <.button_link id="add_new_tournament" variant="primary" navigate={~p"/tournaments/new"}>
             <.icon name="hero-plus" /> New Tournament

@@ -8,8 +8,14 @@ defmodule BracketForgeWeb.TournamentLive.Show do
     ~H"""
     <Layouts.app flash={@flash} current_scope={@current_scope}>
       <.header>
-        Tournament {@tournament.id}
-        <:subtitle>This is a tournament record from your database.</:subtitle>
+        <span class="text-zinc-800 dark:text-zinc-200">
+          Tournament - {@tournament.name}
+        </span>
+        <:subtitle>
+          <span class="text-zinc-800 dark:text-zinc-300">
+            This is a tournament record from your database.
+          </span>
+        </:subtitle>
         <:actions>
           <.button_link navigate={~p"/tournaments"}>
             <.icon name="hero-arrow-left" />
