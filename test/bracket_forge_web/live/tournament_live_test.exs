@@ -4,8 +4,18 @@ defmodule BracketForgeWeb.TournamentLiveTest do
   import Phoenix.LiveViewTest
   import BracketForge.TournamentsFixtures
 
-  @create_attrs %{name: "some name", status: :planned, description: "some description", planned_start: "2026-03-01T22:46:00Z"}
-  @update_attrs %{name: "some updated name", status: :started, description: "some updated description", planned_start: "2026-03-02T22:46:00Z"}
+  @create_attrs %{
+    name: "some name",
+    status: :planned,
+    description: "some description",
+    planned_start: "2026-03-01T22:46:00Z"
+  }
+  @update_attrs %{
+    name: "some updated name",
+    status: :started,
+    description: "some updated description",
+    planned_start: "2026-03-02T22:46:00Z"
+  }
   @invalid_attrs %{name: nil, status: nil, description: nil, planned_start: nil}
 
   setup :register_and_log_in_user

@@ -25,11 +25,20 @@ defmodule BracketForge.TournamentsTest do
       tournament = tournament_fixture(scope)
       other_scope = user_scope_fixture()
       assert Tournaments.get_tournament!(scope, tournament.id) == tournament
-      assert_raise Ecto.NoResultsError, fn -> Tournaments.get_tournament!(other_scope, tournament.id) end
+
+      assert_raise Ecto.NoResultsError, fn ->
+        Tournaments.get_tournament!(other_scope, tournament.id)
+      end
     end
 
     test "create_tournament/2 with valid data creates a tournament" do
-      valid_attrs = %{name: "some name", status: :planned, description: "some description", planned_start: ~U[2026-03-01 22:46:00Z]}
+      valid_attrs = %{
+        name: "some name",
+        status: :planned,
+        description: "some description",
+        planned_start: ~U[2026-03-01 22:46:00Z]
+      }
+
       scope = user_scope_fixture()
 
       assert {:ok, %Tournament{} = tournament} = Tournaments.create_tournament(scope, valid_attrs)
@@ -48,9 +57,17 @@ defmodule BracketForge.TournamentsTest do
     test "update_tournament/3 with valid data updates the tournament" do
       scope = user_scope_fixture()
       tournament = tournament_fixture(scope)
-      update_attrs = %{name: "some updated name", status: :started, description: "some updated description", planned_start: ~U[2026-03-02 22:46:00Z]}
 
-      assert {:ok, %Tournament{} = tournament} = Tournaments.update_tournament(scope, tournament, update_attrs)
+      update_attrs = %{
+        name: "some updated name",
+        status: :started,
+        description: "some updated description",
+        planned_start: ~U[2026-03-02 22:46:00Z]
+      }
+
+      assert {:ok, %Tournament{} = tournament} =
+               Tournaments.update_tournament(scope, tournament, update_attrs)
+
       assert tournament.name == "some updated name"
       assert tournament.status == :started
       assert tournament.description == "some updated description"
@@ -70,7 +87,10 @@ defmodule BracketForge.TournamentsTest do
     test "update_tournament/3 with invalid data returns error changeset" do
       scope = user_scope_fixture()
       tournament = tournament_fixture(scope)
-      assert {:error, %Ecto.Changeset{}} = Tournaments.update_tournament(scope, tournament, @invalid_attrs)
+
+      assert {:error, %Ecto.Changeset{}} =
+               Tournaments.update_tournament(scope, tournament, @invalid_attrs)
+
       assert tournament == Tournaments.get_tournament!(scope, tournament.id)
     end
 
@@ -78,7 +98,10 @@ defmodule BracketForge.TournamentsTest do
       scope = user_scope_fixture()
       tournament = tournament_fixture(scope)
       assert {:ok, %Tournament{}} = Tournaments.delete_tournament(scope, tournament)
-      assert_raise Ecto.NoResultsError, fn -> Tournaments.get_tournament!(scope, tournament.id) end
+
+      assert_raise Ecto.NoResultsError, fn ->
+        Tournaments.get_tournament!(scope, tournament.id)
+      end
     end
 
     test "delete_tournament/2 with invalid scope raises" do
