@@ -55,17 +55,55 @@ defmodule BracketForgeWeb.Layouts do
           <div class="flex items-center">
             <.theme_toggle />
             <div class="ml-1">
-              <%= if @current_scope do %>
-                {@current_scope.user.email}
+              <.dropdown
+                id="user_dropdown"
+                nomobile={true}
+                smart_position={true}
+                color="misc"
+                variant="bordered"
+                class="space-y-2"
+              >
+                <:trigger>
+                  <.icon name="hero-user" />
+                </:trigger>
+                <:content>
+                  <div>
+                    <%= if @current_scope do %>
+                      <h6 class="text-[15px] font-bold">Profile</h6>
+                      <ul class="text-sm">
+                        <li>{@current_scope.user.email}</li>
+                        <li>
+                          <.link href={~p"/users/settings"}>
+                            <.icon name="hero-cog-6-tooth" class="size-4" />Settings
+                          </.link>
+                        </li>
+                      </ul>
+                    <% end %>
+                    <h6 class="text-[15px] font-bold">Actions</h6>
+                    <ul class="text-sm">
+                      <%= if @current_scope do %>
+                        <li>
+                          <.link href={~p"/users/log-out"} method="delete">
+                            <.icon name="hero-arrow-right-start-on-rectangle" class="size-4" />Log out
+                          </.link>
+                        </li>
+                      <% else %>
+                        <li>
+                          <.link href={~p"/users/register"}>
+                            <.icon name="hero-user-plus" class="size-4" />Register
+                          </.link>
+                        </li>
 
-                <.link href={~p"/users/settings"}>Settings</.link>
-
-                <.link href={~p"/users/log-out"} method="delete">Log out</.link>
-              <% else %>
-                <.link href={~p"/users/register"}>Register</.link>
-
-                <.link href={~p"/users/log-in"}>Log in</.link>
-              <% end %>
+                        <li>
+                          <.link href={~p"/users/log-in"}>
+                            <.icon name="hero-arrow-right-end-on-rectangle" class="size-4" />Log in
+                          </.link>
+                        </li>
+                      <% end %>
+                    </ul>
+                  </div>
+                </:content>
+              </.dropdown>
             </div>
           </div>
         </:end_content>

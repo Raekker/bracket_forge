@@ -426,6 +426,17 @@ const Floating = {
       content.style.transform = "none";
     }
 
+    const contentWidth = content.offsetWidth;
+    const minLeft = 8;
+    const maxLeft = window.innerWidth - contentWidth - 8;
+    if (left < minLeft) {
+      left = minLeft;
+      content.style.transform = "none";
+    } else if (left > maxLeft) {
+      left = maxLeft;
+      content.style.transform = "none";
+    }
+
     content.style.position = "absolute";
     content.style.top = `${top}px`;
     content.style.left = `${left}px`;
