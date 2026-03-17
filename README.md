@@ -1,5 +1,7 @@
 # BracketForge
 
+This project is for elixir/phoenix learning/exploration purposes, so expect messy code ;) and no docs.
+
 To start your Phoenix server:
 
 * Run `mix setup` to install and setup dependencies
